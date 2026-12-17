@@ -4,21 +4,22 @@
    ========================================================================== */
 
 :root {
-  --green: #075b4b;
-  --green-dark: #053b31;
-  --green-deep: #032720;
-  --green-light: #eaf5f0;
-  --mint: #eaf5f1;
-  --gold: #caa451;
-  --gold-warm: #d5a13f;
-  --gold-light: #fdf5e2;
-  --ink: #172f32;
-  --muted: #627579;
-  --bg: #f4f7f6;
-  --line: #dfe9e6;
+  --green: #007c68;
+  --green-dark: #005935;
+  --green-deep: #005935;
+  --teal: #00AA98;
+  --green-light: #ecf9f6;
+  --mint: #ecf9f6;
+  --gold: #CF9937;
+  --gold-warm: #CF9937;
+  --gold-light: #fff8e8;
+  --ink: #17352e;
+  --muted: #5f746f;
+  --bg: #F5F7F6;
+  --line: #d6e5df;
   --white: #ffffff;
-  --red: #b84141;
-  --red-light: #fff0f0;
+  --red: #b53b44;
+  --red-light: #fff1f2;
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -399,7 +400,7 @@ textarea:focus-visible {
 }
 
 .adminbtn:hover {
-  background: linear-gradient(135deg, #096e5b, var(--green));
+  background: linear-gradient(135deg, #00AA98, var(--green));
   transform: translateY(-1px);
   color: #ffffff;
 }
@@ -419,10 +420,10 @@ textarea:focus-visible {
    Hero Section
    ========================================================================== */
 .hero {
-  background: 
-    radial-gradient(circle at 86% 30%, #1b7563 0%, transparent 38%),
-    radial-gradient(circle at 10% 80%, rgba(213, 161, 63, 0.15), transparent 45%),
-    linear-gradient(110deg, #042e27, #074e40 60%, #0a5f4e 100%);
+  background:
+    radial-gradient(circle at 86% 30%, rgba(0, 170, 152, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 10% 80%, rgba(207, 153, 55, 0.16), transparent 45%),
+    linear-gradient(120deg, #005935 0%, #007d68 55%, #00AA98 100%);
   color: #ffffff;
   overflow: hidden;
   position: relative;
@@ -503,7 +504,7 @@ textarea:focus-visible {
 }
 
 .btn:hover {
-  background: #096e5b;
+  background: linear-gradient(135deg, #00AA98, #007c68);
   color: #ffffff;
 }
 
@@ -1003,10 +1004,10 @@ textarea:focus-visible {
    Footer
    ========================================================================== */
 .foot {
-  background: var(--green-deep);
-  color: #c1d8d1;
+  background: linear-gradient(135deg, #005935 0%, #006a52 100%);
+  color: #d5efe7;
   padding: 45px 25px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footinner {
@@ -1079,7 +1080,7 @@ textarea:focus-visible {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(3, 30, 24, 0.75);
+  background: rgba(0, 89, 53, 0.68);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 1000;
@@ -1227,18 +1228,18 @@ input:focus, select:focus, textarea:focus {
 .appLayout {
   display: flex;
   min-height: 100vh;
-  background-color: #f1f5f9;
+  background-color: #F5F7F6;
 }
 
 .sidebar {
   width: 244px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #032720 0%, #064036 50%, #04352c 100%);
-  color: #d1fae5;
+  background: linear-gradient(180deg, #005935 0%, #006244 55%, #007c68 100%);
+  color: #ecf8f4;
   padding: 18px 14px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   transition: width 0.2s ease, padding 0.2s ease;
 }
 
@@ -1294,29 +1295,30 @@ input:focus, select:focus, textarea:focus {
 }
 
 #identity {
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 10px 11px;
-  border-radius: var(--radius-md);
-  margin-bottom: 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 4px 4px 14px;
+  border-radius: 0;
+  margin-bottom: 10px;
   font-size: 12px;
-}
-
-.side-nav-heading {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #88c7b4;
-  margin: 0 0 10px 10px;
-  text-transform: uppercase;
 }
 
 .sidelinks-container {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   flex-grow: 1;
   overflow-y: auto;
+}
+
+.sidelink-primary {
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 9px 10px;
+  margin-bottom: 6px;
+  border-left: 2.5px solid transparent;
+  color: #ecf8f4;
 }
 
 .sidelink, .sideout {
@@ -1342,8 +1344,8 @@ input:focus, select:focus, textarea:focus {
 }
 
 .sidelink.active {
-  background: linear-gradient(90deg, rgba(7, 91, 75, 0.45), rgba(7, 91, 75, 0.18));
-  border-left: 3px solid var(--gold);
+  background: rgba(255, 255, 255, 0.14);
+  border-left: 2.5px solid #CF9937;
   color: #ffffff;
   font-weight: 700;
 }
@@ -1364,7 +1366,7 @@ input:focus, select:focus, textarea:focus {
   flex: 1;
   min-width: 0;
   padding: 26px max(2.8vw, 22px);
-  background: #f8fafc;
+  background: #F5F7F6;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -1814,24 +1816,22 @@ input:focus, select:focus, textarea:focus {
 }
 
 .side-group {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 4px;
+  padding-top: 4px;
 }
 
 .side-group:first-child {
   margin-top: 0;
   padding-top: 0;
-  border-top: 0;
 }
 
 .side-group-label {
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.75px;
   text-transform: uppercase;
-  color: rgba(167, 243, 208, 0.78);
-  margin: 0 2px 4px;
+  color: rgba(213, 239, 231, 0.78);
+  padding: 6px 8px 4px;
 }
 
 .side-group-toggle {
@@ -1842,15 +1842,17 @@ input:focus, select:focus, textarea:focus {
   gap: 6px;
   border: 0;
   background: transparent;
-  padding: 4px 6px;
-  margin-bottom: 3px;
+  padding: 8px 8px;
+  margin-bottom: 1px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.75px;
   text-transform: uppercase;
-  color: rgba(167, 243, 208, 0.84);
+  color: rgba(213, 239, 231, 0.82);
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .side-group-toggle:hover {
@@ -1858,33 +1860,24 @@ input:focus, select:focus, textarea:focus {
   color: #ffffff;
 }
 
-.side-group-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.side-group-count {
-  font-size: 9.5px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #d1fae5;
-}
-
 .side-caret {
-  font-size: 10px;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.8;
   transition: transform 0.16s ease;
+  transform: rotate(90deg);
 }
 
 .side-group.collapsed .side-caret {
-  transform: rotate(-90deg);
+  transform: rotate(0deg);
 }
 
 .side-group-items {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding-left: 8px;
+  margin-top: 2px;
 }
 
 .side-group.collapsed .side-group-items {
@@ -1896,6 +1889,7 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  border-left: 2.5px solid transparent;
 }
 
 .sidelink-label {
@@ -1996,7 +1990,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .superapp-banner {
-  background: linear-gradient(135deg, #053b31 0%, #075b4b 58%, #0f766e 100%);
+  background: linear-gradient(120deg, #005935 0%, #007d68 55%, #00AA98 100%);
   color: #ffffff;
   border-radius: 16px;
   padding: 22px 24px;
@@ -2031,7 +2025,7 @@ input:focus, select:focus, textarea:focus {
 
 .btn-gold {
   background: var(--gold);
-  color: #032720;
+  color: #17352e;
   border: 0;
   padding: 10px 16px;
   border-radius: 10px;
@@ -2084,7 +2078,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .service-summary-card.catering {
-  border-top: 4px solid #0f766e;
+  border-top: 4px solid #00AA98;
 }
 
 .service-summary-card.ticketing {
@@ -2132,7 +2126,7 @@ input:focus, select:focus, textarea:focus {
 .sicakep-summary-card {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-top: 4px solid #047857;
+  border-top: 4px solid #005935;
   border-radius: 14px;
   padding: 20px;
   box-shadow: var(--shadow-sm);
@@ -2180,7 +2174,7 @@ input:focus, select:focus, textarea:focus {
 .mini-track > i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #047857, #d97706);
+  background: linear-gradient(90deg, #005935, #00AA98);
   border-radius: 999px;
 }
 
@@ -2306,9 +2300,9 @@ input:focus, select:focus, textarea:focus {
 
 .booking-code-pill {
   display: inline-block;
-  background: #f0fdf4;
-  border: 1.5px dashed #075b4b;
-  color: #053b31;
+  background: #ecf9f6;
+  border: 1.5px dashed #007c68;
+  color: #005935;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.6px;
@@ -2478,7 +2472,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .pub-cal-table td.cal-free:hover {
-  background: #075b4b;
+  background: #007c68;
   color: #ffffff;
 }
 
@@ -2697,8 +2691,8 @@ input:focus, select:focus, textarea:focus {
    ========================================================================== */
 .public-app-shell {
   background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  border: 1px solid #d9e5df;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-md);
 }
@@ -2707,9 +2701,9 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  padding: 10px 16px;
+  padding: 8px 14px;
   background: #f8faf9;
   border-bottom: 1px solid var(--line);
 }
@@ -2719,16 +2713,43 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .public-app-frame {
   width: 100%;
-  height: calc(100vh - 145px);
-  min-height: 680px;
+  height: calc(100vh - 118px);
+  min-height: 760px;
   border: 0;
   display: block;
   background: #F5F7F6;
+}
+
+.container-wide {
+  max-width: 1440px;
+  width: 100%;
+}
+
+.page.container-wide {
+  padding: 16px max(2.2vw, 18px) 32px;
+}
+
+.market-header-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.market-header-compact .sectiontitle {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.market-tabs-compact {
+  margin-bottom: 10px !important;
 }
 
 .sicakep-gateway-card {

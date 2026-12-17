@@ -158,25 +158,8 @@
   }
 
   function injectSeedBannerIfNeeded(hasData) {
-    const content = document.getElementById("content");
-    if (!content) return;
     const existing = document.getElementById("scSeedBanner");
     if (existing) existing.remove();
-    if (hasData) return;
-
-    const canSeed = ["Kepala P2B", "Perencana / Staf PPK"].includes(currentRole);
-    const div = document.createElement("div");
-    div.id = "scSeedBanner";
-    div.className = "sc-seed-bar";
-    div.innerHTML = `
-      <div>
-        <strong>Basis data SiCAKeP masih kosong di server.</strong>
-        ${canSeed ? " Anda dapat memuat data contoh awal atau mulai mengisi target &amp; pagu anggaran baru." : " Hubungi Kepala P2B atau Perencana untuk mengisi target/pagu awal."}
-      </div>
-      ${canSeed ? `<button type="button" id="scSeedServerBtn" class="sc-chip-btn primary">Muat Data Contoh SiCAKeP</button>` : ""}
-    `;
-    content.prepend(div);
-    document.getElementById("scSeedServerBtn")?.addEventListener("click", seedToServer);
   }
 
   function hideAuthOverlay() {
