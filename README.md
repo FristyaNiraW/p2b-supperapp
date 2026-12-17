@@ -3,9 +3,9 @@
 Aplikasi web **baru** yang menyatukan seluruh ekosistem digital Pusat Pengembangan Bisnis (P2B) UIN Maliki Malang dalam **1 aplikasi, 1 login, dan 1 database (SQLite lokal / PostgreSQL produksi)**:
 
 1. **Web Portal Publik P2B** — Beranda (Profil, Visi & Misi, Roadmap 2025–2029, Program Prioritas, Struktur Organisasi), 6 Divisi Layanan, Marketplace & Layanan (Catering Kampus, Ticketing & Travel, Belanja Merchandise, Pesan Rumah Singgah, Sewa Ruang, Sewa Gedung & Lahan), Info & Berita, Kerja Sama PKS, dan Kontak.
-2. **P2B Control Center & Dashboard Gabungan** — Ringkasan Operasional P2B (agregasi langsung dari Control Center, SiCAKeP v1.5, Catering 10%, dan Ticketing 5%), Kendali PKS & Mitra, Tagihan & Piutang, Kewajiban & Tugas PKS, Maliki Laundry, Rumah Singgah (Reservasi + Kalender Okupansi, Keuangan, Persediaan), Kendali Kantin, Persewaan Aset, Kinerja Divisi, Info & Berita, Pesan Kontak Masuk, Manajemen Pengguna, Jejak Audit Gabungan, dan Migrasi Data Lama.
-3. **SiCAKeP v1.5 (`/sicakep`)** — Aplikasi Control Anggaran, Kegiatan & Pendapatan P2B dengan 13 modul: Dashboard Eksekutif, Kegiatan & IKU, Pendapatan, Anggaran & Serapan, Usulan Belanja 8-tahap, Persediaan, Barang Milik Negara (BMN), Kendali PKS SiCAKeP, Meja Persetujuan, Koordinasi & Disposisi, Laporan & Audit, Laporan Rektor Terintegrasi A4, dan Pengaturan.
-4. **SiCanTik V2.1 (`/sicantik`, `/integrated-service`, `/catering`, `/ticketing`)** — Catering (Bagi Hasil 10%) & Ticketing/Travel (Komisi 5%) terintegrasi dengan identitas visual MIU v1.0, Quick Actions, dan mekanisme **Persetujuan Koreksi** (maker-checker oleh Kepala P2B).
+2. **P2B Control Center & Dashboard Gabungan** — Ringkasan Operasional P2B (agregasi langsung dari Control Center, SiCAKeP, Catering 10%, dan Ticketing 5%), Kendali PKS & Mitra, Tagihan & Piutang, Kewajiban & Tugas PKS, Maliki Laundry, Rumah Singgah (Reservasi + Kalender Okupansi, Keuangan, Persediaan), Kendali Kantin, Persewaan Aset, Kinerja Divisi, Info & Berita, Pesan Kontak Masuk, Manajemen Pengguna, Jejak Audit Gabungan, dan Migrasi Data Lama.
+3. **SiCAKeP (`/sicakep`)** — Aplikasi Control Anggaran, Kegiatan & Pendapatan P2B dengan 13 modul: Dashboard Eksekutif, Kegiatan & IKU, Pendapatan, Anggaran & Serapan, Usulan Belanja 8-tahap, Persediaan, Barang Milik Negara (BMN), Kendali PKS SiCAKeP, Meja Persetujuan, Koordinasi & Disposisi, Laporan & Audit, Laporan Rektor Terintegrasi A4, dan Pengaturan.
+4. **SiCanTik (`/sicantik`, `/integrated-service`, `/catering`, `/ticketing`)** — Catering (Bagi Hasil 10%) & Ticketing/Travel (Komisi 5%) terintegrasi dengan identitas visual MIU v1.0, Quick Actions, dan mekanisme **Persetujuan Koreksi** (maker-checker oleh Kepala P2B).
 
 ## Cara Menjalankan di Komputer Lokal
 
@@ -25,7 +25,7 @@ pip install -r requirements.txt
 
 ## Daftar Akun Login per Bagian
 
-Portal publik tetap terbuka untuk pengunjung luar pada alamat utama (`/`). Tombol **Masuk per Bagian** menampilkan pemilih bagian yang terhubung ke peran di **Dashboard P2B**, **SiCAKeP v1.5**, dan **SiCanTik V2.1**:
+Portal publik tetap terbuka untuk pengunjung luar pada alamat utama (`/`). Tombol **Masuk per Bagian** menampilkan pemilih bagian yang terhubung ke peran di **Dashboard P2B**, **SiCAKeP**, dan **SiCanTik**:
 
 ### 1. Pimpinan & Manajemen P2B
 | Bagian | Username | Peran SiCAKeP | Peran SiCanTik |

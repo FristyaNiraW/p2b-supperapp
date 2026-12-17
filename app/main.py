@@ -158,7 +158,7 @@ BAGIAN_CATALOG: list[dict[str, str]] = [
         "identity": "",
         "sicakep_role": "Kepala P2B",
         "sicantik_role": "Kepala P2B",
-        "scope": "Akses penuh: Dashboard, SiCAKeP v1.5, SiCanTik V2.1 & seluruh unit",
+        "scope": "Akses penuh: Dashboard, SiCAKeP, SiCanTik & seluruh unit",
     },
     {
         "key": "sekretaris",
@@ -2060,7 +2060,7 @@ def save_service_state(
                 existing.data = clean_o
                 existing.updated_at = UTC()
 
-    # 4. Maker-Checker Corrections (SiCanTik V2.1)
+    # 4. Maker-Checker Corrections (SiCanTik)
     if payload.corrections is not None and s_role in {"Kepala P2B", "Admin P2B"}:
         for c in payload.corrections:
             if not isinstance(c, dict):
@@ -2155,7 +2155,7 @@ def seed_service_module(
 
 
 # ==========================================================================
-# SiCAKeP v1.5 State & Seed APIs
+# SiCAKeP State & Seed APIs
 # ==========================================================================
 @app.get("/api/sicakep/state")
 def get_sicakep_state(user: User = Depends(auth), db: Session = Depends(dbget)):

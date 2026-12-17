@@ -712,12 +712,12 @@ function homeView() {
           </div>
           <div class="card">
             <span class="pill">Catering &amp; Travel</span>
-            <h3 style="margin-top:10px;">SiCanTik V2.1</h3>
+            <h3 style="margin-top:10px;">SiCanTik</h3>
             <button class="btn sm" data-tab-nav="marketplace|sicantik" style="width:100%; margin-top:12px;">Buka SiCanTik &rarr;</button>
           </div>
           <div class="card">
             <span class="pill">Anggaran &amp; IKU</span>
-            <h3 style="margin-top:10px;">SiCAKeP v1.5</h3>
+            <h3 style="margin-top:10px;">SiCAKeP</h3>
             <button class="btn sm" data-go="sicakep" style="width:100%; margin-top:12px;">Buka SiCAKeP &rarr;</button>
           </div>
           <div class="card">
@@ -993,20 +993,20 @@ function renderLiveServicePartners(partners, serviceType) {
 function marketplaceTabContent() {
   if (marketTab === 'sicantik') {
     if (user && token) {
-      let src = '/sicantik?embedded=1&v=20261217o';
+      let src = '/sicantik?embedded=1&v=20261217p';
       let fullHref = '/sicantik';
       if (user.role === 'mitra_catering') {
-        src = '/catering?embedded=1&v=20261217o';
+        src = '/catering?embedded=1&v=20261217p';
         fullHref = '/catering';
       } else if (user.role === 'mitra_travel') {
-        src = '/ticketing?embedded=1&v=20261217o';
+        src = '/ticketing?embedded=1&v=20261217p';
         fullHref = '/ticketing';
       }
       return `
         <div class="public-app-shell">
           <div class="public-app-bar">
             <div class="public-app-bar-meta">
-              <span class="pill">SiCanTik V2.1</span>
+              <span class="pill">SiCanTik</span>
               <strong>${esc(user.name)}</strong>
               <span style="color:var(--muted);">• ${esc(user.sicantik_role || user.role)}</span>
             </div>
@@ -1015,7 +1015,7 @@ function marketplaceTabContent() {
               <a class="btn sm" href="${fullHref}" target="_blank" rel="noopener">↗ Layar Penuh</a>
             </div>
           </div>
-          <iframe id="marketSicantikFrame" class="public-app-frame" src="${src}" title="SiCanTik V2.1 — Catering & Ticketing Terpadu"></iframe>
+          <iframe id="marketSicantikFrame" class="public-app-frame" src="${src}" title="SiCanTik — Catering & Ticketing Terpadu"></iframe>
         </div>
       `;
     }
@@ -1023,12 +1023,12 @@ function marketplaceTabContent() {
     return `
       <div class="card market-banner">
         <div>
-          <span class="pill">SiCanTik V2.1 • Catering (10%) &amp; Ticketing (5%)</span>
+          <span class="pill">SiCanTik • Catering (10%) &amp; Ticketing (5%)</span>
           <h3 style="font-size:22px; margin:8px 0 4px;">SiCanTik — Layanan Catering &amp; Ticketing P2B</h3>
-          <p style="margin:0; color:var(--muted); font-size:13.5px;">Pesan langsung tanpa login lewat formulir di bawah, atau masuk per bagian untuk membuka aplikasi SiCanTik V2.1 lengkap (Pemesan, Mitra, Keuangan, Admin, Kepala P2B).</p>
+          <p style="margin:0; color:var(--muted); font-size:13.5px;">Pesan langsung tanpa login lewat formulir di bawah, atau masuk per bagian untuk membuka aplikasi SiCanTik lengkap (Pemesan, Mitra, Keuangan, Admin, Kepala P2B).</p>
         </div>
         <div class="market-banner-actions">
-          <button class="btn" data-open-module="marketplace_sicantik">Masuk ke SiCanTik V2.1</button>
+          <button class="btn" data-open-module="marketplace_sicantik">Masuk ke SiCanTik</button>
           <button class="ghost" data-pub-book="catering">+ Pesan Catering</button>
           <button class="ghost" data-pub-book="ticketing">+ Pesan Tiket &amp; Travel</button>
         </div>
@@ -1344,7 +1344,7 @@ function contactView() {
 }
 
 /* ==========================================================================
-   HALAMAN 7: SiCAKeP v1.5 (ANGGARAN, KEGIATAN & PENDAPATAN)
+   HALAMAN 7: SiCAKeP (ANGGARAN, KEGIATAN & PENDAPATAN)
    ========================================================================== */
 function sicakepView() {
   if (!user || !token || !user.is_staff) return '';
@@ -1353,7 +1353,7 @@ function sicakepView() {
       <div class="public-app-shell">
         <div class="public-app-bar">
           <div class="public-app-bar-meta">
-            <span class="pill">SiCAKeP v1.5</span>
+            <span class="pill">SiCAKeP</span>
             <strong>${esc(user.name)}</strong>
             <span style="color:var(--muted);">• Peran SiCAKeP: ${esc(user.sicakep_role || user.role)}</span>
           </div>
@@ -1362,7 +1362,7 @@ function sicakepView() {
             <a class="btn sm" href="/sicakep" target="_blank" rel="noopener">↗ Layar Penuh</a>
           </div>
         </div>
-        <iframe id="publicSicakepFrame" class="public-app-frame" src="/sicakep?embedded=1&v=20261217o" title="SiCAKeP v1.5 — P2B Maliki Islamic University"></iframe>
+        <iframe id="publicSicakepFrame" class="public-app-frame" src="/sicakep?embedded=1&v=20261217p" title="SiCAKeP — P2B Maliki Islamic University"></iframe>
       </div>
     </main>
   `;
@@ -2561,7 +2561,7 @@ function buildSidebarGroups(u) {
 
   if (u.role === 'pemesan') {
     return {
-      primary: sideLinkItem('service_control', 'Layanan SiCanTik', '', 'V2.1'),
+      primary: sideLinkItem('service_control', 'Layanan SiCanTik'),
       groups: []
     };
   }
@@ -3112,24 +3112,24 @@ async function navigate(p, quiet = false, action = null) {
   if ($('workTitle')) $('workTitle').textContent = internalNames[p] || p;
   if ($('workHint')) {
     $('workHint').textContent = p === 'sicakep_app'
-      ? 'SiCAKeP v1.5 • Aplikasi Control Anggaran, Kegiatan & Pendapatan • Maliki Islamic University'
+      ? 'SiCAKeP • Aplikasi Control Anggaran, Kegiatan & Pendapatan • Maliki Islamic University'
       : isEmbeddedService
-      ? 'SiCanTik V2.1 • Integrated Service Control • UIN Maulana Malik Ibrahim Malang'
+      ? 'SiCanTik • Integrated Service Control • UIN Maulana Malik Ibrahim Malang'
       : 'Pusat Pengembangan Bisnis • UIN Maulana Malik Ibrahim Malang';
   }
 
   if (isEmbeddedService) {
-    let srcBase = '/integrated-service?embedded=1&v=20261217o';
+    let srcBase = '/integrated-service?embedded=1&v=20261217p';
     if (p === 'sicakep_app') {
-      srcBase = '/sicakep?embedded=1&v=20261217o';
+      srcBase = '/sicakep?embedded=1&v=20261217p';
     } else if (p === 'catering_app') {
       srcBase = user?.role === 'mitra_catering'
-        ? '/catering?embedded=1&v=20261217o'
-        : '/integrated-service?embedded=1&module=catering&v=20261217o';
+        ? '/catering?embedded=1&v=20261217p'
+        : '/integrated-service?embedded=1&module=catering&v=20261217p';
     } else if (p === 'ticketing_app') {
       srcBase = user?.role === 'mitra_travel'
-        ? '/ticketing?embedded=1&v=20261217o'
-        : '/integrated-service?embedded=1&module=ticketing&v=20261217o';
+        ? '/ticketing?embedded=1&v=20261217p'
+        : '/integrated-service?embedded=1&module=ticketing&v=20261217p';
     }
     const src = action
       ? srcBase + (p === 'sicakep_app' ? '&page=' : '&action=') + encodeURIComponent(action)
@@ -3233,8 +3233,8 @@ function renderDashboard() {
         <h3>Ringkasan Operasional P2B</h3>
       </div>
       <div class="superapp-quick-actions">
-        <button class="btn-gold" data-jump="sicakep_app">SiCAKeP v1.5</button>
-        <button class="btn-gold" data-jump="service_control">SiCanTik V2.1</button>
+        <button class="btn-gold" data-jump="sicakep_app">SiCAKeP</button>
+        <button class="btn-gold" data-jump="service_control">SiCanTik</button>
         <button class="btn-glass" data-jump="pks">Data PKS</button>
       </div>
     </div>
@@ -3250,11 +3250,11 @@ function renderDashboard() {
       ${stat('Surplus Kas Unit Internal', rup((d.income || 0) - (d.expense || 0)), 'Laundry, Rumah Singgah & Kantin')}
     </div>
 
-    <!-- Ringkasan Live SiCAKeP v1.5 -->
+    <!-- Ringkasan Live SiCAKeP -->
     <div class="sicakep-summary-card">
       <div class="service-summary-head">
         <div>
-          <span class="pill">SiCAKeP v1.5 • TA ${esc(sic.year || new Date().getFullYear())}</span>
+          <span class="pill">SiCAKeP • TA ${esc(sic.year || new Date().getFullYear())}</span>
           ${sic.demo ? '<span class="badge-soft">Mode Contoh</span>' : ''}
           <h3 style="margin-top:6px;">Kendali Anggaran, Kegiatan &amp; Pendapatan (SiCAKeP)</h3>
         </div>

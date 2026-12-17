@@ -8,10 +8,10 @@ Dokumen ini merangkum perbedaan menu, tugas, dan batasan akses setiap akun/bagia
 
 1. **Beranda Publik** *(tanpa login)*
    - Untuk tamu/masyarakat umum: melihat profil P2B, informasi divisi, berita, kerja sama, kontak, cek status pesanan, serta formulir pemesanan publik.
-2. **Marketplace → SiCanTik V2.1** *(Catering 10% & Ticketing 5%)*
+2. **Marketplace → SiCanTik** *(Catering 10% & Ticketing 5%)*
    - Untuk pemesanan layanan Catering & Ticketing/Travel.
    - Pengunjung luar bisa memesan lewat formulir cepat tanpa login, sedangkan pemesan terdaftar, mitra, dan admin internal masuk sesuai bagiannya masing-masing.
-3. **Portal Internal & SiCAKeP v1.5** *(khusus staf/pimpinan/anggaran P2B)*
+3. **Portal Internal & SiCAKeP** *(khusus staf/pimpinan/anggaran P2B)*
    - Menu **SiCAKeP** di bar atas (di samping *Kontak*) serta menu **Dashboard Internal** di sidebar hanya bisa dibuka oleh **akun staf internal P2B** (`is_staff`).
    - Akun eksternal (*Pemesan*, *Mitra Catering*, *Mitra Travel*) **tidak bisa** membuka SiCAKeP maupun modul internal divisi P2B.
 
@@ -19,7 +19,7 @@ Dokumen ini merangkum perbedaan menu, tugas, dan batasan akses setiap akun/bagia
 
 ## 1. Pimpinan & Manajemen P2B
 
-Semua akun di kelompok ini dapat mengakses **Dashboard Internal P2B**, **SiCAKeP v1.5**, dan **SiCanTik V2.1** (di *Marketplace → SiCanTik*), dengan menu sidebar yang disesuaikan per bagian:
+Semua akun di kelompok ini dapat mengakses **Dashboard Internal P2B**, **SiCAKeP**, dan **SiCanTik** (di *Marketplace → SiCanTik*), dengan menu sidebar yang disesuaikan per bagian:
 
 ### a. Kepala P2B (`@kepala.p2b`) — *Superadmin*
 - **Fokus:** Kendali penuh seluruh sistem, persetujuan akhir anggaran & koreksi data.
