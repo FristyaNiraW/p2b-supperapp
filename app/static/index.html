@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Pengembangan Bisnis (P2B) • UIN Maulana Malik Ibrahim Malang</title>
+  <meta name="description" content="Situs web resmi Pusat Pengembangan Bisnis (P2B) UIN Maulana Malik Ibrahim Malang: Profil Lembaga, 6 Divisi Usaha, Layanan Katering, Ticketing & Travel, Reservasi Fasilitas, Informasi Berita, Kerja Sama, dan Kontak.">
+  <meta name="theme-color" content="#064036">
+
+  <link rel="icon" type="image/x-icon" href="/static/favicon-uin.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/emblem-uin-32x32.png">
+  <link rel="apple-touch-icon" href="/static/emblem-uin.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Utility Bar Universitas -->
+  <div class="utility">
+    <div class="utility-left">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="univ-title">UNIVERSITAS ISLAM NEGERI MAULANA MALIK IBRAHIM MALANG</span>
+      <span class="utility-sep" aria-hidden="true">•</span>
+      <span class="blu-chip">BADAN LAYANAN UMUM (BLU) PTKIN</span>
+    </div>
+    <div class="utility-right">
+      <a href="https://uin-malang.ac.id" target="_blank" rel="noopener" class="univ-link">
+        <span>Website UIN Malang</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Header & Navigasi Terpadu -->
+  <header class="topbar">
+    <div class="topinner">
+      <a class="brand" href="#beranda" data-nav="beranda">
+        <img src="/static/emblem-uin.png" alt="Logo Resmi UIN Malang" class="header-logo-img" width="46" height="46">
+        <div class="logo-divider" aria-hidden="true"></div>
+        <div class="brand-titles">
+          <strong>Pusat Pengembangan Bisnis</strong>
+          <small>UIN MAULANA MALIK IBRAHIM MALANG</small>
+        </div>
+        <img src="/static/logo-p2b-transparent.png" alt="Logo P2B UIN Maliki Malang" style="height:44px; width:auto; margin-left:6px; object-fit:contain;">
+      </a>
+
+      <button class="mobilemenu" id="menuToggle" aria-label="Buka navigasi">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="menu-label">Menu</span>
+      </button>
+
+      <nav class="mainnav" id="publicNav">
+        <button class="navbtn active" data-go="beranda">Beranda</button>
+        <button class="navbtn" data-go="divisi">Divisi</button>
+        <div class="nav-dropdown">
+          <button class="navbtn navbtn-dropdown" data-go="marketplace" aria-haspopup="true">
+            <span>Marketplace &amp; Layanan</span>
+            <svg class="dropdown-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="dropdown-menu" role="menu" aria-label="Submenu Marketplace & Layanan">
+            <button class="dropdown-item" data-tab-nav="marketplace|catering" role="menuitem">
+              <span class="dropdown-text">
+                <strong>Catering Kampus</strong>
+                <small>Pemesanan Konsumsi &amp; Mitra Resmi P2B</small>
+              </span>
+            </button>
+            <button class="dropdown-item" data-tab-nav="marketplace|ticketing" role="menuitem">
+              <span class="dropdown-text">
+                <strong>Ticketing &amp; Travel</strong>
+                <small>Tiket Pesawat, Hotel, Kendaraan &amp; Dinas</small>
+              </span>
+            </button>
+            <button class="dropdown-item" data-tab-nav="marketplace|belanja" role="menuitem">
+              <span class="dropdown-text">
+                <strong>Belanja</strong>
+                <small>Mart &amp; Merchandise Resmi Kampus</small>
+              </span>
+            </button>
+            <button class="dropdown-item" data-tab-nav="marketplace|rumah_singgah" role="menuitem">
+              <span class="dropdown-text">
+                <strong>Pesan Rumah Singgah</strong>
+                <small>Reservasi Kamar Tamu &amp; Penginapan</small>
+              </span>
+            </button>
+            <button class="dropdown-item" data-tab-nav="marketplace|sewa_ruang" role="menuitem">
+              <span class="dropdown-text">
+                <strong>Sewa Ruang</strong>
+                <small>Hall Pertemuan, Ruang Rapat &amp; Kelas</small>
+              </span>
+            </button>
+            <button class="dropdown-item" data-tab-nav="marketplace|sewa_gedung" role="menuitem">
+              <span class="dropdown-text">
+                <strong>Sewa Gedung &amp; Lahan</strong>
+                <small>Gedung Serbaguna, Aula &amp; Area Terbuka</small>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button class="navbtn" data-go="berita">Info &amp; Berita</button>
+        <button class="navbtn" data-go="kerjasama">Kerja Sama</button>
+        <button class="navbtn" data-go="kontak">Kontak</button>
+        <button class="adminbtn" id="accessBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>Masuk per Bagian</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Container Konten Dinamis Halaman Publik -->
+  <main id="publicSite">
+    <div id="view"></div>
+  </main>
+
+  <!-- Workspace Aplikasi Kontrol Terpadu P2B (Aktif saat Login) -->
+  <section id="internalApp" hidden>
+    <div class="appLayout">
+      <aside class="sidebar">
+        <div class="sidebrand">
+          <div class="sidebrand-lockup-card">
+            <img src="/static/emblem-uin.png" alt="Logo UIN Malang" width="38" height="38">
+            <img src="/static/logo-p2b-transparent.png" alt="Logo P2B MIU" style="height:36px; width:auto; object-fit:contain;">
+          </div>
+          <div class="sidebrand-text" style="margin-top:10px;">
+            <strong>P2B SuperApp</strong>
+            <small>SiCAKeP v1.5 • SiCanTik V2.1 • Control Center</small>
+          </div>
+          <div class="sidebrand-badge">MALIKI ISLAMIC UNIVERSITY</div>
+        </div>
+
+        <div id="identity" class="identity-card"></div>
+
+        <div id="sideLinks" class="sidelinks-container"></div>
+
+        <button class="sideout" id="logoutBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Keluar Sesi (Logout)</span>
+        </button>
+      </aside>
+
+      <div class="workspace">
+        <div class="worktop">
+          <div class="worktop-titles">
+            <small id="workHint">Pusat Pengembangan Bisnis • UIN Maulana Malik Ibrahim Malang</small>
+            <h2 id="workTitle">Dashboard P2B</h2>
+          </div>
+          <div class="actions worktop-actions">
+            <span id="syncState" class="sync-badge">
+              <span class="sync-pulse"></span>
+              <span class="sync-text">● Online</span>
+            </span>
+            <a id="fullModuleBtn" class="ghost" href="/sicakep" target="_blank" rel="noopener" hidden>↗ Layar Penuh</a>
+            <button class="ghost" id="reloadBtn" title="Segarkan Data Sekarang">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span>Segarkan</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="workBody" class="work-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Universitas & Lembaga -->
+  <footer class="foot">
+    <div class="footinner">
+      <div class="footbrand">
+        <div class="footlogo">
+          <img src="/static/emblem-uin.png" alt="Logo UIN Malang" width="46" height="46">
+          <div>
+            <strong>Pusat Pengembangan Bisnis (P2B)</strong>
+            <span>UIN Maulana Malik Ibrahim Malang</span>
+          </div>
+        </div>
+        <p>Pusat Pengembangan Bisnis (P2B) UIN Maulana Malik Ibrahim Malang mengelola unit usaha, layanan fasilitas kampus, kemitraan, katering, dan perjalanan dinas untuk mendukung kemandirian Badan Layanan Umum (BLU).</p>
+        <small>© 2026 P2B • UIN Maulana Malik Ibrahim Malang. Seluruh hak cipta dilindungi.</small>
+      </div>
+      <div class="footerlinks">
+        <a href="https://uin-malang.ac.id/" target="_blank" rel="noopener">Website Utama UIN Malang ↗</a>
+        <a href="#beranda" data-nav="beranda">Beranda</a>
+        <a href="#divisi" data-nav="divisi">Enam Divisi</a>
+        <a href="#marketplace/catering" data-tab-nav="marketplace|catering">Catering Kampus</a>
+        <a href="#marketplace/ticketing" data-tab-nav="marketplace|ticketing">Ticketing &amp; Travel</a>
+        <a href="#kerjasama" data-nav="kerjasama">Kerja Sama &amp; PKS</a>
+        <a href="#kontak" data-nav="kontak">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Login per Bagian & Registrasi Pemesan Terpadu -->
+  <div id="authOverlay" class="overlay" hidden>
+    <div class="modal small auth-bagian-modal">
+      <button class="x" id="closeAuth" aria-label="Tutup jendela login">×</button>
+      <div class="modal-brand">
+        <img src="/static/emblem-uin.png" alt="Logo UIN Malang" width="48" height="48" class="modal-brand-logo">
+        <img src="/static/logo-p2b-transparent.png" alt="Logo P2B" style="height:42px; width:auto; object-fit:contain;">
+        <div class="modal-brand-info">
+          <span class="modal-p2b-tag">PORTAL INTERNAL • PER BAGIAN</span>
+          <h2 id="authModalTitle">Masuk per Bagian</h2>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Masuk per Bagian</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Daftar Pemesan</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="bagian-filter-pills" id="bagianFilterPills" role="group" aria-label="Filter kelompok bagian">
+          <button type="button" class="bagian-pill active" data-bagian-group="all">Semua</button>
+          <button type="button" class="bagian-pill" data-bagian-group="pimpinan">Pimpinan</button>
+          <button type="button" class="bagian-pill" data-bagian-group="divisi">6 Divisi</button>
+          <button type="button" class="bagian-pill" data-bagian-group="anggaran">Anggaran SiCAKeP</button>
+          <button type="button" class="bagian-pill" data-bagian-group="sicantik">SiCanTik</button>
+        </div>
+
+        <label>
+          <span class="input-label-text">Pilih Bagian / Peran Sistem</span>
+          <select id="loginBagianSelect" name="bagian">
+            <option value="">Otomatis sesuai akun</option>
+          </select>
+        </label>
+
+        <div id="loginBagianInfo" class="bagian-info-box" hidden></div>
+
+        <label>
+          <span class="input-label-text">Username atau Email</span>
+          <input name="username" id="loginUsernameInput" required autocomplete="username" placeholder="contoh: kepala.p2b">
+        </label>
+        <label>
+          <span class="input-label-text">Password</span>
+          <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••••••">
+        </label>
+        <button class="btn full" style="margin-top:12px;">
+          <span>Masuk Sesuai Bagian</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </form>
+
+      <form id="registerForm" hidden>
+        <label>
+          <span class="input-label-text">Nama Lengkap / PIC</span>
+          <input name="name" required minlength="2" placeholder="Contoh: Ahmad Fauzi">
+        </label>
+        <label>
+          <span class="input-label-text">Asal Unit Pemesan</span>
+          <select name="unit" required>
+            <option value="Rektorat">Rektorat</option>
+            <option value="Fakultas" selected>Fakultas</option>
+            <option value="Pascasarjana">Pascasarjana</option>
+            <option value="Unit">Unit</option>
+            <option value="Umum">Umum</option>
+          </select>
+        </label>
+        <label>
+          <span class="input-label-text">Username</span>
+          <input name="username" required minlength="3" autocomplete="username" placeholder="contoh: fst.uin">
+        </label>
+        <label>
+          <span class="input-label-text">Email (Opsional)</span>
+          <input name="email" type="email" placeholder="nama@uin-malang.ac.id">
+        </label>
+        <label>
+          <span class="input-label-text">Password (Min. 8 karakter)</span>
+          <input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter">
+        </label>
+        <button class="btn full" style="margin-top:12px;">
+          <span>Daftar &amp; Masuk Sekarang</span>
+        </button>
+      </form>
+
+      <p class="error" id="authError"></p>
+    </div>
+  </div>
+
+  <!-- Modal Edit / Tambah Data Modul Internal -->
+  <div id="editOverlay" class="overlay" hidden>
+    <div class="modal">
+      <button class="x" id="closeEdit" aria-label="Tutup jendela editor">×</button>
+      <div class="modal-header-edit">
+        <span class="edit-modal-badge">FORMULIR OPERASIONAL P2B</span>
+        <h2 id="editTitle">Tambah Data</h2>
+      </div>
+      <form id="editForm">
+        <div class="formgrid" id="editFields"></div>
+        <div class="actions form-actions">
+          <button type="button" class="ghost" id="cancelEdit">Batal</button>
+          <button class="btn">
+            <span>Simpan Data</span>
+          </button>
+        </div>
+      </form>
+      <p id="editError" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Modal Pemesanan Publik (Tanpa Login Admin) -->
+  <div id="publicBookingOverlay" class="overlay" hidden>
+    <div class="modal">
+      <button class="x" id="closePublicBooking" aria-label="Tutup formulir pemesanan">×</button>
+      <div class="modal-header-edit">
+        <span class="edit-modal-badge" id="pubBookBadge">PEMESANAN LAYANAN P2B</span>
+        <h2 id="pubBookTitle">Formulir Pemesanan</h2>
+      </div>
+      <div id="pubBookBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Cek Status Pesanan Publik -->
+  <div id="trackOverlay" class="overlay" hidden>
+    <div class="modal small">
+      <button class="x" id="closeTrack" aria-label="Tutup jendela cek status">×</button>
+      <div class="modal-header-edit">
+        <span class="edit-modal-badge">P2B UIN MALANG</span>
+        <h2>Cek Status Pesanan</h2>
+      </div>
+      <form id="trackForm" style="margin-top:12px;">
+        <label>
+          <span class="input-label-text">Kode Pesanan / Nomor PO</span>
+          <input name="code" required placeholder="Contoh: RSV-2026-0001 atau P2B/CTR/2026/0001">
+        </label>
+        <button class="btn full" style="margin-top:12px;">Periksa Status</button>
+      </form>
+      <div id="trackResult" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
