@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=20261217d">
 </head>
 <body>
 
@@ -64,16 +64,10 @@
             <svg class="dropdown-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="dropdown-menu" role="menu" aria-label="Submenu Marketplace & Layanan">
-            <button class="dropdown-item" data-tab-nav="marketplace|catering" role="menuitem">
+            <button class="dropdown-item" data-tab-nav="marketplace|sicantik" role="menuitem">
               <span class="dropdown-text">
-                <strong>Catering Kampus</strong>
-                <small>Pemesanan Konsumsi &amp; Mitra Resmi P2B</small>
-              </span>
-            </button>
-            <button class="dropdown-item" data-tab-nav="marketplace|ticketing" role="menuitem">
-              <span class="dropdown-text">
-                <strong>Ticketing &amp; Travel</strong>
-                <small>Tiket Pesawat, Hotel, Kendaraan &amp; Dinas</small>
+                <strong>SiCanTik (Catering &amp; Ticketing)</strong>
+                <small>Aplikasi Catering (10%) &amp; Ticketing/Travel (5%) Terpadu</small>
               </span>
             </button>
             <button class="dropdown-item" data-tab-nav="marketplace|belanja" role="menuitem">
@@ -105,6 +99,7 @@
         <button class="navbtn" data-go="berita">Info &amp; Berita</button>
         <button class="navbtn" data-go="kerjasama">Kerja Sama</button>
         <button class="navbtn" data-go="kontak">Kontak</button>
+        <button class="navbtn" data-go="sicakep">SiCAKeP</button>
         <button class="adminbtn" id="accessBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
           <span>Masuk per Bagian</span>
@@ -123,15 +118,14 @@
     <div class="appLayout">
       <aside class="sidebar">
         <div class="sidebrand">
-          <div class="sidebrand-lockup-card">
-            <img src="/static/emblem-uin.png" alt="Logo UIN Malang" width="38" height="38">
-            <img src="/static/logo-p2b-transparent.png" alt="Logo P2B MIU" style="height:36px; width:auto; object-fit:contain;">
+          <div class="sidebrand-header">
+            <img src="/static/emblem-uin.png" alt="Logo UIN Malang" class="side-logo-img" width="36" height="36">
+            <div class="sidebrand-text">
+              <strong>P2B CONTROL CENTER</strong>
+              <small>UIN Maulana Malik Ibrahim Malang</small>
+            </div>
           </div>
-          <div class="sidebrand-text" style="margin-top:10px;">
-            <strong>P2B SuperApp</strong>
-            <small>SiCAKeP v1.5 • SiCanTik V2.1 • Control Center</small>
-          </div>
-          <div class="sidebrand-badge">MALIKI ISLAMIC UNIVERSITY</div>
+          <div class="sidebrand-badge">SISTEM INTEGRASI PUSAT</div>
         </div>
 
         <div id="identity" class="identity-card"></div>
@@ -146,9 +140,12 @@
 
       <div class="workspace">
         <div class="worktop">
-          <div class="worktop-titles">
-            <small id="workHint">Pusat Pengembangan Bisnis • UIN Maulana Malik Ibrahim Malang</small>
-            <h2 id="workTitle">Dashboard P2B</h2>
+          <div class="worktop-left">
+            <button type="button" class="ghost side-toggle-btn" id="toggleSidebarBtn" title="Sembunyikan / Tampilkan Menu Samping" aria-label="Toggle Menu Samping">☰</button>
+            <div class="worktop-titles">
+              <small id="workHint">Pusat Pengembangan Bisnis • UIN Maulana Malik Ibrahim Malang</small>
+              <h2 id="workTitle">Dashboard P2B</h2>
+            </div>
           </div>
           <div class="actions worktop-actions">
             <span id="syncState" class="sync-badge">
@@ -186,10 +183,10 @@
         <a href="https://uin-malang.ac.id/" target="_blank" rel="noopener">Website Utama UIN Malang ↗</a>
         <a href="#beranda" data-nav="beranda">Beranda</a>
         <a href="#divisi" data-nav="divisi">Enam Divisi</a>
-        <a href="#marketplace/catering" data-tab-nav="marketplace|catering">Catering Kampus</a>
-        <a href="#marketplace/ticketing" data-tab-nav="marketplace|ticketing">Ticketing &amp; Travel</a>
+        <a href="#marketplace/sicantik" data-tab-nav="marketplace|sicantik">SiCanTik (Catering &amp; Ticketing)</a>
         <a href="#kerjasama" data-nav="kerjasama">Kerja Sama &amp; PKS</a>
         <a href="#kontak" data-nav="kontak">Kontak</a>
+        <a href="#sicakep" data-nav="sicakep">SiCAKeP</a>
       </div>
     </div>
   </footer>
@@ -335,6 +332,6 @@
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=20261217d"></script>
 </body>
 </html>

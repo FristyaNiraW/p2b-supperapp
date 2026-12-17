@@ -10,7 +10,7 @@ let user = null;
 let current = 'beranda';
 let sub = 'profil';
 let mod = 'komersial';
-let marketTab = 'catering';
+let marketTab = 'sicantik';
 let internalPage = 'dashboard';
 let pendingModule = null;
 let pendingAction = null;
@@ -474,12 +474,18 @@ function openAuthModal(mode = 'login', targetMod = null, action = null) {
 /* ==========================================================================
    ROUTING & NAVIGASI DINAMIS
    ========================================================================== */
+function normalizeMarketTab(tab) {
+  if (tab === 'catering' || tab === 'ticketing') return 'sicantik';
+  return tab;
+}
+
 function nav(to, tab) {
   current = to;
   if (to === 'beranda' && tab) sub = tab;
   if (to === 'divisi' && tab) mod = tab;
-  if (to === 'marketplace' && tab) marketTab = tab;
-  location.hash = to + (tab ? '/' + tab : '');
+  if (to === 'marketplace' && tab) marketTab = normalizeMarketTab(tab);
+  const hashTab = to === 'marketplace' ? marketTab : tab;
+  location.hash = to + (hashTab ? '/' + hashTab : '');
   if (to !== 'dashboard') {
     if ($('publicSite')) $('publicSite').hidden = false;
     if ($('internalApp')) $('internalApp').hidden = true;
@@ -530,6 +536,23 @@ function draw() {
   else if (current === 'berita') v.innerHTML = newsView();
   else if (current === 'kerjasama') v.innerHTML = cooperationView();
   else if (current === 'kontak') v.innerHTML = contactView();
+  else if (current === 'sicakep') {
+    if (user && token && user.is_staff) {
+      v.innerHTML = sicakepView();
+    } else if (user && !user.is_staff) {
+      toast('Menu SiCAKeP hanya dapat diakses oleh akun internal P2B.');
+      nav('beranda');
+      return;
+    } else if (token && !user) {
+      v.innerHTML = '<main class="page container"><p class="subtle">Memverifikasi sesi P2B...</p></main>';
+      return;
+    } else {
+      openAuthModal('login', 'public_sicakep');
+      toast('Silakan masuk dengan akun internal P2B untuk mengakses SiCAKeP.');
+      nav('beranda');
+      return;
+    }
+  }
   else if (current === 'dashboard') {
     if (user) internal();
     else {
@@ -688,18 +711,18 @@ function homeView() {
             <button class="btn sm" data-tab-nav="marketplace|belanja" style="width:100%; margin-top:12px;">Lihat Katalog &rarr;</button>
           </div>
           <div class="card">
-            <span class="pill">Konsumsi</span>
-            <h3 style="margin-top:10px;">Catering Kampus</h3>
-            <button class="btn sm" data-tab-nav="marketplace|catering" style="width:100%; margin-top:12px;">Pesan Catering &rarr;</button>
+            <span class="pill">Catering &amp; Travel</span>
+            <h3 style="margin-top:10px;">SiCanTik V2.1</h3>
+            <button class="btn sm" data-tab-nav="marketplace|sicantik" style="width:100%; margin-top:12px;">Buka SiCanTik &rarr;</button>
           </div>
           <div class="card">
-            <span class="pill">Perjalanan Dinas</span>
-            <h3 style="margin-top:10px;">Ticketing &amp; Travel</h3>
-            <button class="btn sm" data-tab-nav="marketplace|ticketing" style="width:100%; margin-top:12px;">Pesan Perjalanan &rarr;</button>
+            <span class="pill">Anggaran &amp; IKU</span>
+            <h3 style="margin-top:10px;">SiCAKeP v1.5</h3>
+            <button class="btn sm" data-go="sicakep" style="width:100%; margin-top:12px;">Buka SiCAKeP &rarr;</button>
           </div>
           <div class="card">
             <span class="pill">Staf &amp; Mitra</span>
-            <h3 style="margin-top:10px;">Portal Internal</h3>
+            <h3 style="margin-top:10px;">Portal Control Center</h3>
             <button class="btn sm alt" data-open-module="dashboard" style="width:100%; margin-top:12px;">Masuk Portal &rarr;</button>
           </div>
         </div>
@@ -851,8 +874,7 @@ const merchandiseList = [
 ];
 
 const marketplaceTabs = [
-  ['catering', 'Catering Kampus', 'Pemesanan Konsumsi & Mitra Resmi P2B'],
-  ['ticketing', 'Ticketing & Travel', 'Tiket Pesawat, Hotel, Kendaraan & Dinas'],
+  ['sicantik', 'SiCanTik (Catering & Ticketing)', 'Aplikasi Catering (10%) & Ticketing/Travel (5%) Terpadu'],
   ['belanja', 'Belanja', 'Mart & Merchandise Resmi Kampus'],
   ['rumah_singgah', 'Pesan Rumah Singgah', 'Reservasi Kamar Tamu & Penginapan'],
   ['sewa_ruang', 'Sewa Ruang', 'Hall Pertemuan, Ruang Rapat & Kelas'],
@@ -885,8 +907,7 @@ function commercialView() {
 
     <div class="grid three">
       ${[
-        ['marketplace|catering', 'Konsumsi Kegiatan', 'Layanan Catering Kampus', 'Pemesanan katering kegiatan dari mitra resmi, daftar paket menu, dan jadwal pengantaran.', 'Pesan Catering'],
-        ['marketplace|ticketing', 'Perjalanan Dinas', 'Ticketing & Travel', 'Pemesanan tiket pesawat, voucher hotel, sewa kendaraan dinas, dan paket perjalanan.', 'Pesan Tiket & Travel'],
+        ['marketplace|sicantik', 'Catering 10% & Travel 5%', 'SiCanTik (Catering & Ticketing)', 'Layanan pemesanan katering kegiatan dan tiket/travel dinas dari mitra resmi P2B dalam satu modul.', 'Buka SiCanTik'],
         ['marketplace|rumah_singgah', '12 Kamar & 3 Hall', 'Rumah Singgah', 'Reservasi kamar tamu dan hall pertemuan di lingkungan kampus UIN Malang.', 'Pesan Rumah Singgah'],
         ['marketplace|sewa_ruang', 'Ruang & Gedung', 'Persewaan Aset & Ruang', 'Penyewaan hall pertemuan, ruang kelas, gedung serbaguna, dan lahan kampus.', 'Sewa Ruang / Gedung'],
         ['marketplace|belanja', 'Produk Kampus', 'Mart & Merchandise', 'Kaos, mug, lanyard, songkok, dan cendera mata resmi UIN Maliki Malang.', 'Belanja Produk'],
@@ -907,7 +928,8 @@ function commercialView() {
    HALAMAN 3: MARKETPLACE & LAYANAN (PEMESANAN PUBLIK TANPA LOGIN)
    ========================================================================== */
 function marketplaceView() {
-  if (!marketplaceTabs.some(x => x[0] === marketTab)) marketTab = 'catering';
+  marketTab = normalizeMarketTab(marketTab);
+  if (!marketplaceTabs.some(x => x[0] === marketTab)) marketTab = 'sicantik';
   return `
     <main class="page container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:14px;">
@@ -968,59 +990,66 @@ function renderLiveServicePartners(partners, serviceType) {
 }
 
 function marketplaceTabContent() {
-  if (marketTab === 'catering') {
+  if (marketTab === 'sicantik') {
+    if (user && token) {
+      let src = '/sicantik?embedded=1';
+      let fullHref = '/sicantik';
+      if (user.role === 'mitra_catering') {
+        src = '/catering?embedded=1';
+        fullHref = '/catering';
+      } else if (user.role === 'mitra_travel') {
+        src = '/ticketing?embedded=1';
+        fullHref = '/ticketing';
+      }
+      return `
+        <div class="public-app-shell">
+          <div class="public-app-bar">
+            <div class="public-app-bar-meta">
+              <span class="pill">SiCanTik V2.1</span>
+              <strong>${esc(user.name)}</strong>
+              <span style="color:var(--muted);">• ${esc(user.sicantik_role || user.role)}</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="ghost sm" data-pub-book="catering">+ Pesan Cepat Catering</button>
+              <button class="ghost sm" data-pub-book="ticketing">+ Pesan Cepat Travel</button>
+              <button class="ghost sm" id="marketSicantikReload">↻ Segarkan</button>
+              <a class="btn sm" href="${fullHref}" target="_blank" rel="noopener">↗ Layar Penuh</a>
+            </div>
+          </div>
+          <iframe id="marketSicantikFrame" class="public-app-frame" src="${src}" title="SiCanTik V2.1 — Catering & Ticketing Terpadu"></iframe>
+        </div>
+      `;
+    }
+
     return `
       <div class="card market-banner">
         <div>
-          <span class="pill">Layanan Konsumsi Resmi Kampus</span>
-          <h3 style="font-size:22px; margin:8px 0 0;">Pemesanan Catering Kampus</h3>
+          <span class="pill">SiCanTik V2.1 • Catering (10%) &amp; Ticketing (5%)</span>
+          <h3 style="font-size:22px; margin:8px 0 4px;">SiCanTik — Layanan Catering &amp; Ticketing P2B</h3>
+          <p style="margin:0; color:var(--muted); font-size:13.5px;">Pesan langsung tanpa login lewat formulir di bawah, atau masuk per bagian untuk membuka aplikasi SiCanTik V2.1 lengkap (Pemesan, Mitra, Keuangan, Admin, Kepala P2B).</p>
         </div>
         <div class="market-banner-actions">
-          <button class="btn" data-pub-book="catering">+ Pesan Catering Sekarang</button>
-          <a class="cp-wa" target="_blank" rel="noopener noreferrer"
-             href="https://wa.me/${merchandiseWa}?text=${encodeURIComponent('Halo Admin P2B UIN Malang, saya ingin menanyakan layanan catering kampus.')}">Chat CP Catering</a>
+          <button class="btn" data-open-module="marketplace_sicantik">Masuk ke SiCanTik V2.1</button>
+          <button class="ghost" data-pub-book="catering">+ Pesan Catering</button>
+          <button class="ghost" data-pub-book="ticketing">+ Pesan Tiket &amp; Travel</button>
         </div>
       </div>
 
-      <div class="grid two">
+      <h3 style="margin:18px 0 10px; color:var(--green-dark);">Mitra &amp; Katalog Catering Kampus (Bagi Hasil 10%)</h3>
+      <div class="grid two" style="margin-bottom:24px;">
         ${renderLiveServicePartners(publicCateringPartners, 'catering')}
       </div>
 
-      <div class="card" style="margin-top:20px; background:var(--mint); border-color:var(--green);">
-        <strong style="color:var(--green-dark); display:block; margin-bottom:8px;">Prosedur Pemesanan Catering Kampus</strong>
-        <ol class="bullets">
-          <li>Klik <strong>+ Pesan Catering Sekarang</strong> atau pilih salah satu mitra di atas, lalu lengkapi formulir pesanan.</li>
-          <li>Setelah dikirim, Anda langsung mendapatkan <strong>Nomor PO</strong> yang dapat dipantau melalui tombol <strong>Cek Status Pesanan</strong>.</li>
-          <li>Admin P2B menerbitkan penawaran resmi, mitra mengantarkan pesanan beserta bukti serah terima, dan faktur tagihan diterbitkan.</li>
-          <li>Pembayaran dilakukan sesuai faktur resmi P2B dan diverifikasi oleh bagian Keuangan P2B.</li>
-        </ol>
-      </div>
-    `;
-  }
-
-  if (marketTab === 'ticketing') {
-    return `
-      <div class="card market-banner">
-        <div>
-          <span class="pill">Layanan Perjalanan Dinas &amp; Tamu</span>
-          <h3 style="font-size:22px; margin:8px 0 0;">Pemesanan Tiket &amp; Travel</h3>
-        </div>
-        <div class="market-banner-actions">
-          <button class="btn" data-pub-book="ticketing">+ Pesan Tiket / Travel</button>
-          <a class="cp-wa" target="_blank" rel="noopener noreferrer"
-             href="https://wa.me/${merchandiseWa}?text=${encodeURIComponent('Halo Admin P2B UIN Malang, saya ingin menanyakan layanan ticketing & travel.')}">Chat CP Travel</a>
-        </div>
-      </div>
-
+      <h3 style="margin:18px 0 10px; color:var(--green-dark);">Mitra &amp; Layanan Ticketing &amp; Travel (Komisi 5%)</h3>
       <div class="grid four" style="margin-bottom:18px;">
         ${[
           ['Tiket Pesawat', 'Penerbangan domestik dan internasional untuk perjalanan dinas maupun narasumber.'],
-          ['Tiket Kereta', 'Perjalanan kereta api eksekutif, bisnis, maupun ekonomi antar kota di Pulau Jawa.'],
+          ['Tiket Kereta', 'Perjalanan kereta api eksekutif, bisnis, maupun ekonomi antar kota.'],
           ['Tiket Kapal Laut', 'Pelayaran kapal laut dan penyeberangan antar pulau (PELNI / feri eksekutif).'],
           ['Tiket Bus', 'Tiket bus antar kota / antar provinsi (AKAP) maupun bus pariwisata.'],
           ['Voucher Hotel', 'Akomodasi penginapan kegiatan dinas, rapat kerja, dan tamu universitas.'],
-          ['Sewa Kendaraan', 'Armada operasional (HiAce, Innova, dan kendaraan dinas) lengkap dengan pengemudi.'],
-          ['Paket All-in Travel', 'Pengaturan perjalanan terpadu untuk rombongan studi banding dan konferensi.']
+          ['Sewa Kendaraan', 'Armada operasional (HiAce, Innova, dan kendaraan dinas) dengan pengemudi.'],
+          ['Paket All-in Travel', 'Pengaturan perjalanan terpadu untuk rombongan studi banding & konferensi.']
         ].map(([t, d]) => `
           <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
             <div>
@@ -1031,18 +1060,8 @@ function marketplaceTabContent() {
           </div>
         `).join('')}
       </div>
-
       <div class="grid two">
         ${renderLiveServicePartners(publicTicketingPartners, 'ticketing')}
-      </div>
-
-      <div class="card" style="margin-top:20px; background:var(--mint); border-color:var(--green);">
-        <strong style="color:var(--green-dark); display:block; margin-bottom:8px;">Prosedur Pemesanan Tiket &amp; Travel</strong>
-        <ol class="bullets">
-          <li>Pilih jenis layanan atau klik <strong>+ Pesan Tiket / Travel</strong>, lalu lengkapi data penumpang dan jadwal perjalanan.</li>
-          <li>Simpan <strong>Nomor PO</strong> yang muncul untuk mengecek perkembangan reservasi dan kode booking.</li>
-          <li>Mitra travel memproses pemesanan, menerbitkan e-ticket/voucher beserta kode booking, dan faktur resmi P2B diterbitkan.</li>
-        </ol>
       </div>
     `;
   }
@@ -1326,6 +1345,31 @@ function contactView() {
 }
 
 /* ==========================================================================
+   HALAMAN 7: SiCAKeP v1.5 (ANGGARAN, KEGIATAN & PENDAPATAN)
+   ========================================================================== */
+function sicakepView() {
+  if (!user || !token || !user.is_staff) return '';
+  return `
+    <main class="page container">
+      <div class="public-app-shell">
+        <div class="public-app-bar">
+          <div class="public-app-bar-meta">
+            <span class="pill">SiCAKeP v1.5</span>
+            <strong>${esc(user.name)}</strong>
+            <span style="color:var(--muted);">• Peran SiCAKeP: ${esc(user.sicakep_role || user.role)}</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="ghost sm" id="publicSicakepReload">↻ Segarkan</button>
+            <a class="btn sm" href="/sicakep" target="_blank" rel="noopener">↗ Layar Penuh</a>
+          </div>
+        </div>
+        <iframe id="publicSicakepFrame" class="public-app-frame" src="/sicakep?embedded=1" title="SiCAKeP v1.5 — P2B Maliki Islamic University"></iframe>
+      </div>
+    </main>
+  `;
+}
+
+/* ==========================================================================
    EVENT LISTENER HALAMAN PUBLIK
    ========================================================================== */
 function attachViewListeners() {
@@ -1413,6 +1457,41 @@ function attachViewListeners() {
       if ($('trackResult')) $('trackResult').innerHTML = '';
       if ($('trackOverlay')) $('trackOverlay').hidden = false;
     };
+  }
+
+  document.querySelectorAll('[data-open-sicakep]').forEach(b => {
+    b.onclick = () => {
+      openAuthModal('login', 'public_sicakep', null);
+      toast('Silakan masuk dengan akun Pimpinan / Kadiv / PPK / Bendahara / Perencana / Auditor.');
+    };
+  });
+
+  const mSicFrame = $('marketSicantikFrame');
+  if (mSicFrame) {
+    mSicFrame.onload = () => {
+      if (token) mSicFrame.contentWindow?.postMessage({ type: 'p2b-token-sync', token }, '*');
+    };
+    const mReload = $('marketSicantikReload');
+    if (mReload) {
+      mReload.onclick = () => {
+        mSicFrame.contentWindow?.postMessage({ type: 'p2b-refresh' }, '*');
+        toast('Menyegarkan data SiCanTik...');
+      };
+    }
+  }
+
+  const pSicFrame = $('publicSicakepFrame');
+  if (pSicFrame) {
+    pSicFrame.onload = () => {
+      if (token) pSicFrame.contentWindow?.postMessage({ type: 'p2b-token-sync', token }, '*');
+    };
+    const pReload = $('publicSicakepReload');
+    if (pReload) {
+      pReload.onclick = () => {
+        pSicFrame.contentWindow?.postMessage({ type: 'p2b-refresh' }, '*');
+        toast('Menyegarkan data SiCAKeP...');
+      };
+    }
   }
 
   // Public interactive availability calendar controls & cell click-to-book
@@ -2378,7 +2457,18 @@ if ($('loginForm')) {
       const act = pendingAction;
       pendingModule = null;
       pendingAction = null;
-      internal(target, act);
+      if (target === 'public_sicakep') {
+        if (user.is_staff) {
+          nav('sicakep');
+        } else {
+          toast('Akun Pemesan / Mitra tidak memiliki akses ke SiCAKeP.');
+          internal(defaultInternalPageFor(user));
+        }
+      } else if (target === 'marketplace_sicantik') {
+        nav('marketplace', 'sicantik');
+      } else {
+        internal(target, act);
+      }
       toast('Selamat datang, ' + user.name);
     } catch (err) {
       $('authError').textContent = err.message;
@@ -2399,13 +2489,17 @@ if ($('registerForm')) {
       localStorage.setItem('p2b_token', token);
       e.target.reset();
       $('authOverlay').hidden = true;
-      const target = pendingModule && ['service_control', 'catering_app', 'ticketing_app'].includes(pendingModule)
+      const target = pendingModule && ['service_control', 'catering_app', 'ticketing_app', 'marketplace_sicantik'].includes(pendingModule)
         ? pendingModule
         : 'service_control';
       const act = pendingAction;
       pendingModule = null;
       pendingAction = null;
-      internal(target, act);
+      if (target === 'marketplace_sicantik') {
+        nav('marketplace', 'sicantik');
+      } else {
+        internal(target, act);
+      }
       toast('Akun Pemesan berhasil dibuat! Selamat datang, ' + user.name);
     } catch (err) {
       $('authError').textContent = err.message;
@@ -2428,78 +2522,208 @@ function signout() {
   nav('beranda');
 }
 
+const SIDE_LABELS = {
+  dashboard: 'Dashboard',
+  sicakep_app: 'SiCAKeP',
+  service_control: 'SiCanTik',
+  catering_app: 'Catering P2B',
+  ticketing_app: 'Ticketing & Travel',
+  pks: 'Data PKS',
+  tagihan: 'Tagihan & Piutang',
+  tugas: 'Tugas PKS',
+  laundry: 'Laundry',
+  rumah_reservasi: 'RS • Reservasi',
+  rumah_transaksi: 'RS • Keuangan',
+  rumah_stok: 'RS • Persediaan',
+  kantin: 'Kantin',
+  persewaan: 'Persewaan Aset',
+  pesanan_merch: 'Merchandise',
+  kinerja_divisi: 'Kinerja Divisi',
+  berita: 'Berita',
+  kontak: 'Kontak Masuk',
+  migrasi: 'Migrasi Data',
+  users: 'Pengguna',
+  audit: 'Log Audit'
+};
+
+function sideItem(id, tag = '') {
+  return tag ? { id, label: SIDE_LABELS[id] || id, tag } : { id, label: SIDE_LABELS[id] || id };
+}
+
 function buildSidebarGroups(u) {
   if (u.role === 'pemesan') {
-    return [
-      {
-        title: 'LAYANAN PEMESAN',
-        items: [
-          { id: 'service_control', label: 'SiCanTik • Catering & Ticketing', tag: 'V2.1' }
-        ]
-      }
-    ];
+    return [{ title: 'LAYANAN', items: [sideItem('service_control', 'V2.1')] }];
   }
   if (u.role === 'mitra_catering') {
-    return [
-      {
-        title: 'PORTAL MITRA CATERING',
-        items: [{ id: 'catering_app', label: 'Layanan Catering P2B' }]
-      }
-    ];
+    return [{ title: 'MITRA CATERING', items: [sideItem('catering_app', '10%')] }];
   }
   if (u.role === 'mitra_travel') {
+    return [{ title: 'MITRA TRAVEL', items: [sideItem('ticketing_app', '5%')] }];
+  }
+  if (['ppk', 'bendahara', 'perencana'].includes(u.role)) {
     return [
       {
-        title: 'PORTAL MITRA TRAVEL',
-        items: [{ id: 'ticketing_app', label: 'Ticketing & Travel P2B' }]
+        title: 'ANGGARAN & KONTROL',
+        items: [sideItem('sicakep_app', 'v1.5'), sideItem('dashboard'), sideItem('service_control', 'Auditor')]
       }
     ];
   }
 
-  const groups = [
+  const coreGroup = {
+    title: 'UTAMA',
+    items: [sideItem('dashboard'), sideItem('sicakep_app', 'v1.5'), sideItem('service_control', 'V2.1')]
+  };
+
+  if (u.role === 'viewer') {
+    return [
+      coreGroup,
+      {
+        title: 'DATA DIVISI',
+        collapsible: true,
+        defaultCollapsed: true,
+        items: [sideItem('pks'), sideItem('tagihan'), sideItem('kinerja_divisi')]
+      }
+    ];
+  }
+
+  if (u.role === 'manajer_it') {
+    return [
+      coreGroup,
+      {
+        title: 'PUBLIKASI',
+        collapsible: true,
+        defaultCollapsed: false,
+        items: [sideItem('berita'), sideItem('kontak')]
+      }
+    ];
+  }
+
+  if (u.role === 'sekretaris') {
+    return [
+      coreGroup,
+      {
+        title: 'PKS & PUBLIKASI',
+        collapsible: true,
+        defaultCollapsed: false,
+        items: [sideItem('pks'), sideItem('tugas'), sideItem('berita'), sideItem('kontak')]
+      }
+    ];
+  }
+
+  if (u.role === 'manajer_keuangan') {
+    return [
+      coreGroup,
+      {
+        title: 'KEUANGAN & UNIT',
+        collapsible: true,
+        defaultCollapsed: true,
+        items: [
+          sideItem('pks'),
+          sideItem('tagihan'),
+          sideItem('laundry'),
+          sideItem('rumah_transaksi'),
+          sideItem('kantin'),
+          sideItem('persewaan'),
+          sideItem('pesanan_merch')
+        ]
+      }
+    ];
+  }
+
+  if (u.role === 'manajer_operasional') {
+    return [
+      coreGroup,
+      {
+        title: 'PKS & UNIT USAHA',
+        collapsible: true,
+        defaultCollapsed: true,
+        items: [
+          sideItem('pks'),
+          sideItem('tugas'),
+          sideItem('laundry'),
+          sideItem('rumah_reservasi'),
+          sideItem('rumah_stok'),
+          sideItem('kantin'),
+          sideItem('persewaan'),
+          sideItem('pesanan_merch'),
+          sideItem('kinerja_divisi')
+        ]
+      },
+      {
+        title: 'PUBLIKASI',
+        collapsible: true,
+        defaultCollapsed: true,
+        items: [sideItem('berita'), sideItem('kontak')]
+      }
+    ];
+  }
+
+  if (u.role === 'kepala_divisi' || u.role === 'operator') {
+    if (u.division === 'komersial') {
+      return [
+        coreGroup,
+        {
+          title: 'PKS & KOMERSIAL',
+          collapsible: true,
+          defaultCollapsed: true,
+          items: [
+            sideItem('pks'),
+            sideItem('tagihan'),
+            sideItem('tugas'),
+            sideItem('laundry'),
+            sideItem('rumah_reservasi'),
+            sideItem('rumah_transaksi'),
+            sideItem('rumah_stok'),
+            sideItem('kantin'),
+            sideItem('persewaan'),
+            sideItem('pesanan_merch'),
+            sideItem('kinerja_divisi')
+          ]
+        }
+      ];
+    }
+    return [
+      coreGroup,
+      {
+        title: 'DIVISI SAYA',
+        collapsible: true,
+        defaultCollapsed: false,
+        items: [sideItem('pks'), sideItem('tagihan'), sideItem('tugas'), sideItem('kinerja_divisi')]
+      }
+    ];
+  }
+
+  // Kepala P2B (superadmin): seluruh modul ringkas dengan grup lipat
+  return [
+    coreGroup,
     {
-      title: 'RINGKASAN',
-      items: [{ id: 'dashboard', label: 'Ringkasan Operasional' }]
+      title: 'PKS & KEUANGAN',
+      collapsible: true,
+      defaultCollapsed: true,
+      items: [sideItem('pks'), sideItem('tagihan'), sideItem('tugas')]
     },
     {
-      title: 'SUPER APP MODUL',
+      title: 'UNIT USAHA',
+      collapsible: true,
+      defaultCollapsed: true,
       items: [
-        { id: 'sicakep_app', label: 'SiCAKeP • Anggaran & Kinerja', tag: 'v1.5' },
-        { id: 'service_control', label: 'SiCanTik • Catering & Ticketing', tag: 'V2.1' }
-      ]
-    },
-    {
-      title: 'UNIT & OPERASIONAL',
-      items: [
-        { id: 'pks', label: internalNames.pks },
-        { id: 'tagihan', label: internalNames.tagihan },
-        { id: 'tugas', label: internalNames.tugas },
-        { id: 'laundry', label: internalNames.laundry },
-        { id: 'rumah_reservasi', label: internalNames.rumah_reservasi },
-        { id: 'rumah_transaksi', label: internalNames.rumah_transaksi },
-        { id: 'rumah_stok', label: internalNames.rumah_stok },
-        { id: 'kantin', label: internalNames.kantin },
-        { id: 'persewaan', label: internalNames.persewaan },
-        { id: 'pesanan_merch', label: internalNames.pesanan_merch },
-        { id: 'kinerja_divisi', label: internalNames.kinerja_divisi }
+        sideItem('laundry'),
+        sideItem('rumah_reservasi'),
+        sideItem('rumah_transaksi'),
+        sideItem('rumah_stok'),
+        sideItem('kantin'),
+        sideItem('persewaan'),
+        sideItem('pesanan_merch'),
+        sideItem('kinerja_divisi')
       ]
     },
     {
       title: 'ADMINISTRASI',
-      items: [
-        { id: 'berita', label: internalNames.berita },
-        { id: 'kontak', label: internalNames.kontak },
-        { id: 'migrasi', label: internalNames.migrasi },
-        ...(u.role === 'kepala'
-          ? [
-              { id: 'users', label: internalNames.users },
-              { id: 'audit', label: internalNames.audit }
-            ]
-          : [])
-      ]
+      collapsible: true,
+      defaultCollapsed: true,
+      items: [sideItem('berita'), sideItem('kontak'), sideItem('migrasi'), sideItem('users'), sideItem('audit')]
     }
   ];
-  return groups;
 }
 
 function internal(startPage = null, action = null) {
@@ -2510,41 +2734,67 @@ function internal(startPage = null, action = null) {
 
   const roleName = ROLES.find(x => x[0] === user.role)?.[1] || user.role;
   const divName = DIVS.find(x => x[0] === user.division)?.[1] || user.division;
+  const unitTag = user.identity || (user.division && user.division !== 'p2b' ? divName : '');
 
   $('identity').innerHTML = `
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+    <div style="display:flex; align-items:center; gap:9px; margin-bottom:6px;">
       ${user.role === 'kepala' ? `
-        <img src="/static/kepala-p2b.jpg" alt="Foto Kepala P2B" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); flex-shrink:0;">
+        <img src="/static/kepala-p2b.jpg" alt="Foto Kepala P2B" style="width:32px; height:32px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); flex-shrink:0;">
       ` : `
-        <div style="width:36px; height:36px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-weight:800; font-size:15px; border:2px solid var(--gold); flex-shrink:0;">
+        <div style="width:32px; height:32px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-weight:800; font-size:13px; border:2px solid var(--gold); flex-shrink:0;">
           ${esc(user.name.charAt(0).toUpperCase())}
         </div>
       `}
-      <div>
-        <b style="color:#ffffff; font-size:13.5px; display:block;">${esc(user.name)}</b>
-        <span style="font-size:11px; color:#a7f3d0;">@${esc(user.username)}</span>
+      <div style="min-width:0;">
+        <b style="color:#ffffff; font-size:12.5px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(user.name)}</b>
+        <span style="font-size:10.5px; color:#a7f3d0;">@${esc(user.username)}</span>
       </div>
     </div>
-    <div style="font-size:11.5px; line-height:1.45; color:#d1fae5; border-top:1px solid rgba(255,255,255,0.12); padding-top:6px;">
-      <div><strong>Bagian:</strong> ${esc(roleName)}</div>
-      <div><strong>${user.identity ? 'Unit / ID Mitra' : 'Divisi'}:</strong> ${esc(user.identity || divName)}</div>
-      ${user.sicakep_role ? `<div><strong>SiCAKeP:</strong> ${esc(user.sicakep_role)}</div>` : ''}
-      ${user.sicantik_role ? `<div><strong>SiCanTik:</strong> ${esc(user.sicantik_role)}</div>` : ''}
+    <div style="font-size:11px; line-height:1.35; color:#d1fae5; border-top:1px solid rgba(255,255,255,0.12); padding-top:5px;">
+      <div><strong>${esc(roleName)}</strong>${unitTag ? ' • ' + esc(unitTag) : ''}</div>
     </div>
   `;
 
   const groups = buildSidebarGroups(user);
   const allowedIds = new Set(groups.flatMap(g => g.items.map(i => i.id)));
 
-  $('sideLinks').innerHTML = groups.map(g => `
-    <div class="side-group-label">${esc(g.title)}</div>
-    ${g.items.map(it => `
-      <button class="sidelink" data-internal-page="${it.id}">
-        <span>${esc(it.label)}</span>
+  $('sideLinks').innerHTML = groups.map(g => {
+    const bodyHtml = g.items.map(it => `
+      <button class="sidelink" data-internal-page="${it.id}" title="${esc(internalNames[it.id] || it.label)}">
+        <span class="sidelink-label">${esc(it.label)}</span>
         ${it.tag ? `<span class="sidelink-tag">${esc(it.tag)}</span>` : ''}
       </button>
-    `).join('')}
-  `).join('');
+    `).join('');
+    if (g.collapsible) {
+      return `
+        <div class="side-group ${g.defaultCollapsed ? 'collapsed' : ''}">
+          <button type="button" class="side-group-toggle" aria-expanded="${!g.defaultCollapsed}">
+            <span>${esc(g.title)}</span>
+            <span class="side-group-meta">
+              <span class="side-group-count">${g.items.length}</span>
+              <span class="side-caret">▾</span>
+            </span>
+          </button>
+          <div class="side-group-items">${bodyHtml}</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="side-group">
+        <div class="side-group-label">${esc(g.title)}</div>
+        <div class="side-group-items">${bodyHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.side-group-toggle').forEach(btn => {
+    btn.onclick = () => {
+      const grp = btn.closest('.side-group');
+      if (!grp) return;
+      const isCol = grp.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded', String(!isCol));
+    };
+  });
 
   document.querySelectorAll('[data-internal-page]').forEach(b => {
     b.onclick = () => navigate(b.dataset.internalPage);
@@ -2561,6 +2811,12 @@ function internal(startPage = null, action = null) {
       navigate('dashboard', true);
     }
   }, 15000);
+}
+
+if ($('toggleSidebarBtn')) {
+  $('toggleSidebarBtn').onclick = () => {
+    document.querySelector('.appLayout')?.classList.toggle('sidebar-collapsed');
+  };
 }
 
 if ($('reloadBtn')) {
@@ -2596,7 +2852,15 @@ async function navigate(p, quiet = false, action = null) {
     ? 'service_control'
     : p;
   document.querySelectorAll('[data-internal-page]').forEach(b => {
-    b.classList.toggle('active', b.dataset.internalPage === activeSideId);
+    const isAct = b.dataset.internalPage === activeSideId;
+    b.classList.toggle('active', isAct);
+    if (isAct) {
+      const grp = b.closest('.side-group');
+      if (grp && grp.classList.contains('collapsed')) {
+        grp.classList.remove('collapsed');
+        grp.querySelector('.side-group-toggle')?.setAttribute('aria-expanded', 'true');
+      }
+    }
   });
 
   const body = $('workBody');
@@ -3428,21 +3692,21 @@ async function fetchPublicData() {
 
 window.addEventListener('hashchange', () => {
   const [to, tab] = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (['beranda', 'divisi', 'marketplace', 'berita', 'kerjasama', 'kontak', 'dashboard'].includes(to)) {
+  if (['beranda', 'divisi', 'marketplace', 'berita', 'kerjasama', 'kontak', 'sicakep', 'dashboard'].includes(to)) {
     current = to;
     if (to === 'beranda' && tab) sub = tab;
     if (to === 'divisi' && tab) mod = tab;
-    if (to === 'marketplace' && tab) marketTab = tab;
+    if (to === 'marketplace' && tab) marketTab = normalizeMarketTab(tab);
     draw();
   }
 });
 
 const [initial, initialTab] = decodeURIComponent(location.hash.slice(1)).split('/');
-if (['beranda', 'divisi', 'marketplace', 'berita', 'kerjasama', 'kontak', 'dashboard'].includes(initial)) {
+if (['beranda', 'divisi', 'marketplace', 'berita', 'kerjasama', 'kontak', 'sicakep', 'dashboard'].includes(initial)) {
   current = initial;
   if (initial === 'beranda' && initialTab) sub = initialTab;
   if (initial === 'divisi' && initialTab) mod = initialTab;
-  if (initial === 'marketplace' && initialTab) marketTab = initialTab;
+  if (initial === 'marketplace' && initialTab) marketTab = normalizeMarketTab(initialTab);
 }
 
 draw();
@@ -3453,9 +3717,20 @@ if (token) {
     user = u;
     updateAccessBtn();
     if (initial === 'dashboard') internal();
+    else if (current === 'sicakep') {
+      if (u.is_staff) nav('sicakep');
+      else {
+        toast('Menu SiCAKeP hanya dapat diakses oleh akun internal P2B.');
+        nav('beranda');
+      }
+    }
   }).catch(() => {
     token = '';
     sessionStorage.removeItem('p2b_token');
     localStorage.removeItem('p2b_token');
+    if (current === 'sicakep') {
+      openAuthModal('login', 'public_sicakep');
+      nav('beranda');
+    }
   });
 }
